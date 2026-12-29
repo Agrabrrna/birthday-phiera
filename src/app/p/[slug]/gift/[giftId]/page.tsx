@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
+import { motion, useReducedMotion } from "motion/react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Textarea } from "@/components/ui/input";
@@ -30,6 +31,7 @@ function embedUrl(url: string) {
 
 export default function GiftDetailPage() {
   const { slug, giftId } = useParams<{ slug: string; giftId: string }>();
+  const reduceMotion = useReducedMotion();
   const [gift, setGift] = useState<Gift | null>(null);
   const [state, setState] = useState<"loading" | "ready" | "notfound">("loading");
   const [reply, setReply] = useState("");
@@ -90,7 +92,12 @@ export default function GiftDetailPage() {
       <p className="mt-4 text-sm text-navy/60">Hadiah dari</p>
       <h1 className="text-2xl font-bold text-deep">{gift.sender_name}</h1>
 
-      <Card className="mt-4">
+      <motion.div
+        initial={reduceMotion ? false : { opacity: 0, y: 16, scale: 0.98 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        transition={{ duration: 0.3, ease: "easeOut" }}
+      >
+        <Card className="mt-4">
         {gift.type === "letter" && (
           <p className="whitespace-pre-wrap text-sm leading-relaxed text-navy">{gift.content}</p>
         )}
@@ -125,7 +132,8 @@ export default function GiftDetailPage() {
             )}
           </div>
         )}
-      </Card>
+        </Card>
+      </motion.div>
 
       <section className="mt-8">
         <h2 className="text-lg font-semibold text-deep">Balasan</h2>
