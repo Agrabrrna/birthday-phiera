@@ -36,19 +36,27 @@ export default function ContributePage() {
     setError("");
     setLoading(true);
     const form = new FormData(e.currentTarget);
-    const payload: Record<string, string> = {
-      type,
-      senderName: String(form.get("senderName") ?? ""),
-    };
-    if (type === "letter") payload.content = String(form.get("content") ?? "");
-    if (type === "music") payload.musicUrl = String(form.get("musicUrl") ?? "");
-    if (type === "photo") payload.caption = String(form.get("caption") ?? "");
+    const senderName = String(form.get("senderName") ?? "");
+    let res: Response;
 
-    const res = await fetch(`/api/contribute/${token}/gifts`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload),
-    });
+    if (type === "photo") {
+      const body = new FormData();
+      body.set("type", "photo");
+      body.set("senderName", senderName);
+      body.set("caption", String(form.get("caption") ?? ""));
+      const file = form.get("photo");
+      if (file instanceof File) body.set("photo", file);
+      res = await fetch(`/api/contribute/${token}/gifts`, { method: "POST", body });
+    } else {
+      const payload: Record<string, string> = { type, senderName };
+      if (type === "letter") payload.content = String(form.get("content") ?? "");
+      if (type === "music") payload.musicUrl = String(form.get("musicUrl") ?? "");
+      res = await fetch(`/api/contribute/${token}/gifts`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+    }
     const data = await res.json();
     setLoading(false);
     if (!res.ok) return setError(data.error?.message ?? "Terjadi kesalahan.");
@@ -130,10 +138,16 @@ export default function ContributePage() {
             </label>
           )}
           {type === "photo" && (
-            <label className="flex flex-col gap-1.5 text-sm font-medium text-deep">
-              Caption (opsional)
-              <Input name="caption" maxLength={500} placeholder="Cerita di balik foto ini..." />
-            </label>
+            <>
+              <label className="flex flex-col gap-1.5 text-sm font-medium text-deep">
+                Foto
+                <Input name="photo" type="file" accept="image/*" required />
+              </label>
+              <label className="flex flex-col gap-1.5 text-sm font-medium text-deep">
+                Caption (opsional)
+                <Input name="caption" maxLength={500} placeholder="Cerita di balik foto ini..." />
+              </label>
+            </>
           )}
           {error && <p role="alert" className="text-sm text-red-600">{error}</p>}
           <Button type="submit" disabled={loading}>{loading ? "Mengirim..." : "Kirim Hadiah"}</Button>

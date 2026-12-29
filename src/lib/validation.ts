@@ -14,6 +14,8 @@ export const giftSchema = z.discriminatedUnion("type", [
   z.object({ type: z.literal("photo"), senderName: name, caption: z.string().trim().max(500).optional() }),
 ]);
 
+export const MAX_PHOTO_BYTES = 5 * 1024 * 1024;
+
 export const replySchema = z.object({ content: z.string().trim().min(1).max(2000) });
 export const visibilitySchema = z.object({ visibility: z.enum(["visible", "hidden"]) });
 export const statusSchema = z.object({ status: z.enum(["open", "closed"]) });
