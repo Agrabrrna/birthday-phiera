@@ -9,6 +9,11 @@ import { Textarea } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
 import type { Gift } from "@/lib/types";
 
+const photoUrl = (path?: string) =>
+  path
+    ? `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/gift-photos/${path}`
+    : null;
+
 function embedUrl(url: string) {
   try {
     const u = new URL(url);
@@ -106,7 +111,19 @@ export default function GiftDetailPage() {
           </div>
         )}
         {gift.type === "photo" && (
-          <p className="text-sm text-navy/70">{gift.gift_photos?.[0]?.caption ?? "Foto kenangan"}</p>
+          <div>
+            {photoUrl(gift.gift_photos?.[0]?.storage_path) && (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src={photoUrl(gift.gift_photos?.[0]?.storage_path)!}
+                alt={gift.gift_photos?.[0]?.caption ?? `Foto dari ${gift.sender_name}`}
+                className="w-full rounded-xl object-cover"
+              />
+            )}
+            {gift.gift_photos?.[0]?.caption && (
+              <p className="mt-3 text-sm text-navy/70">{gift.gift_photos[0].caption}</p>
+            )}
+          </div>
         )}
       </Card>
 

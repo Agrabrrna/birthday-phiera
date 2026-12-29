@@ -10,6 +10,11 @@ import type { Gift, Page } from "@/lib/types";
 
 const icons = { letter: "✉️", music: "🎵", photo: "📷" } as const;
 
+const photoUrl = (path?: string) =>
+  path
+    ? `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/gift-photos/${path}`
+    : null;
+
 export default function RecipientPage() {
   const { slug } = useParams<{ slug: string }>();
   const [page, setPage] = useState<Page | null>(null);
@@ -67,7 +72,16 @@ export default function RecipientPage() {
             {gifts.map((gift) => (
               <Link key={gift.id} href={`/p/${slug}/gift/${gift.id}`} className="group">
                 <Card className="h-full transition-shadow group-hover:shadow-md">
-                  <span aria-hidden className="text-2xl">{icons[gift.type]}</span>
+                  {gift.type === "photo" && photoUrl(gift.gift_photos?.[0]?.storage_path) ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={photoUrl(gift.gift_photos?.[0]?.storage_path)!}
+                      alt={gift.gift_photos?.[0]?.caption ?? `Foto dari ${gift.sender_name}`}
+                      className="mb-3 h-40 w-full rounded-xl object-cover"
+                    />
+                  ) : (
+                    <span aria-hidden className="text-2xl">{icons[gift.type]}</span>
+                  )}
                   <p className="mt-2 font-semibold text-deep">Dari {gift.sender_name}</p>
                   <p className="mt-1 line-clamp-2 text-sm text-navy/70">
                     {gift.type === "letter" ? gift.content : gift.type === "music" ? gift.music_url : gift.gift_photos?.[0]?.caption ?? "Foto kenangan"}
