@@ -1,9 +1,17 @@
 import { NextResponse } from "next/server";
+import { clientKey, rateLimit } from "@/lib/rate-limit";
 import { supabaseAdmin } from "@/lib/supabase/server";
 import { generateSlug, generateToken, hashToken } from "@/lib/tokens";
 import { createPageSchema } from "@/lib/validation";
 
 export async function POST(request: Request) {
+  if (!rateLimit(`pages:${clientKey(request)}`, 10)) {
+    return NextResponse.json(
+      { error: { code: "RATE_LIMITED", message: "Terlalu banyak permintaan. Coba lagi nanti." } },
+      { status: 429 },
+    );
+  }
+
   const parsed = createPageSchema.safeParse(await request.json().catch(() => null));
   if (!parsed.success) {
     return NextResponse.json(

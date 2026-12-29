@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { clientKey, rateLimit } from "@/lib/rate-limit";
 import { supabaseAdmin } from "@/lib/supabase/server";
 import { hashToken } from "@/lib/tokens";
 import { giftSchema, MAX_PHOTO_BYTES } from "@/lib/validation";
@@ -7,6 +8,13 @@ export async function POST(
   request: Request,
   { params }: { params: Promise<{ token: string }> },
 ) {
+  if (!rateLimit(`gifts:${clientKey(request)}`, 20)) {
+    return NextResponse.json(
+      { error: { code: "RATE_LIMITED", message: "Terlalu banyak permintaan. Coba lagi nanti." } },
+      { status: 429 },
+    );
+  }
+
   const { token } = await params;
   const db = supabaseAdmin();
 

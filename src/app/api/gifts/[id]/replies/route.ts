@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { clientKey, rateLimit } from "@/lib/rate-limit";
 import { supabaseAdmin } from "@/lib/supabase/server";
 import { replySchema } from "@/lib/validation";
 
@@ -6,6 +7,13 @@ export async function POST(
   request: Request,
   { params }: { params: Promise<{ id: string }> },
 ) {
+  if (!rateLimit(`replies:${clientKey(request)}`, 30)) {
+    return NextResponse.json(
+      { error: { code: "RATE_LIMITED", message: "Terlalu banyak permintaan. Coba lagi nanti." } },
+      { status: 429 },
+    );
+  }
+
   const { id } = await params;
   const parsed = replySchema.safeParse(await request.json().catch(() => null));
   if (!parsed.success) {
