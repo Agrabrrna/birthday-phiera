@@ -1,26 +1,40 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --primary-blue: #6c9fd6;
+  --sky-blue: #a9d0f5;
+  --ice-blue: #e8f3fc;
+  --deep-blue: #315b85;
+  --cloud-white: #f8fbff;
+  --soft-navy: #243b53;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-primary: var(--primary-blue);
+  --color-sky: var(--sky-blue);
+  --color-ice: var(--ice-blue);
+  --color-deep: var(--deep-blue);
+  --color-cloud: var(--cloud-white);
+  --color-navy: var(--soft-navy);
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-jakarta);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--cloud-white);
+  color: var(--soft-navy);
+  font-family: var(--font-inter), system-ui, sans-serif;
+  line-height: 1.6;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-jakarta), var(--font-inter), system-ui, sans-serif;
+  line-height: 1.2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }
