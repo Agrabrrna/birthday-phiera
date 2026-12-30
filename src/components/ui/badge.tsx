@@ -1,8 +1,8 @@
 const tones = {
-  visible: "bg-ice text-deep",
-  hidden: "bg-gray-100 text-gray-600",
-  open: "bg-green-100 text-green-800",
-  closed: "bg-red-100 text-red-800",
+  visible: "bg-[#7dd3fc]/15 text-[#7dd3fc]",
+  hidden: "bg-white/10 text-white/60",
+  open: "bg-emerald-400/15 text-emerald-300",
+  closed: "bg-red-400/15 text-red-300",
 } as const;
 
 export function Badge({ tone, children }: { tone: keyof typeof tones; children: React.ReactNode }) {

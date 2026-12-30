@@ -109,8 +109,8 @@ export default function ContributePage() {
             role="tab"
             aria-selected={type === t.value}
             onClick={() => setType(t.value)}
-            className={`rounded-xl border px-3 py-2.5 text-sm font-semibold transition-colors ${
-              type === t.value ? "border-primary bg-ice text-deep" : "border-sky/60 bg-white text-navy/70 hover:bg-ice/50"
+            className={`rounded-lg border px-3 py-2.5 text-sm font-semibold transition-colors ${
+              type === t.value ? "border-primary bg-ice text-deep" : "border-sky/40 bg-transparent text-navy/70 hover:bg-ice/50"
             }`}
           >
             {t.label}

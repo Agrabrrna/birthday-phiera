@@ -140,7 +140,7 @@ export default function GiftDetailPage() {
         {(gift.gift_replies ?? []).length > 0 && (
           <ul className="mt-3 flex flex-col gap-2">
             {gift.gift_replies!.map((r) => (
-              <li key={r.id} className="rounded-xl bg-ice px-4 py-2.5 text-sm text-navy">{r.content}</li>
+              <li key={r.id} className="rounded-lg border border-[#7dd3fc]/15 bg-ice px-4 py-2.5 text-sm text-navy">{r.content}</li>
             ))}
           </ul>
         )}
